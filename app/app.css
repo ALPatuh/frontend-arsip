@@ -13,3 +13,32 @@ body {
     color-scheme: dark;
   }
 }
+
+/* Custom styles for the archive application */
+.archive-card {
+  @apply bg-white shadow rounded-lg overflow-hidden;
+}
+
+.archive-card-header {
+  @apply px-6 py-4 border-b border-gray-200;
+}
+
+.archive-card-title {
+  @apply text-lg font-medium text-gray-900;
+}
+
+.archive-card-content {
+  @apply p-6;
+}
+
+.btn-primary {
+  @apply inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500;
+}
+
+.btn-danger {
+  @apply inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500;
+}
