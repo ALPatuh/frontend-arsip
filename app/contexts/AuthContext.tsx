@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { User, AuthState } from '~/types';
+import type { User, AuthState } from '~/types';
 import { apiService } from '~/services/api';
 
 interface AuthContextType extends AuthState {
@@ -27,14 +27,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const token = localStorage.getItem('authToken');
         if (token) {
           apiService.setToken(token);
-          const userData = await apiService.getCurrentUser();
+          const userData = await apiService.getCurrentUser() as User;
           setUser(userData);
           setIsAuthenticated(true);
         }
-      } catch (err) {
+      } catch (err: any) {
         // If token is invalid, clear it
         localStorage.removeItem('authToken');
         apiService.setToken(null);
+        setUser(null);
       } finally {
         setLoading(false);
       }
@@ -48,7 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setError(null);
     
     try {
-      const data = await apiService.login(email, password);
+      const data = await apiService.login(email, password) as { user: User; session: any };
       
       // Store token
       localStorage.setItem('authToken', data.session.access_token);
@@ -57,8 +58,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(data.user);
       setIsAuthenticated(true);
     } catch (err: any) {
-      setError(err.message || 'Invalid email or password');
-      throw err;
+      const errorMessage = err?.message || 'Invalid email or password';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -67,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = async () => {
     try {
       await apiService.logout();
-    } catch (err) {
+    } catch (err: any) {
       console.error('Logout error:', err);
     } finally {
       // Clear local state regardless of API result
@@ -88,8 +90,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Auto-login after registration
       await login(email, password);
     } catch (err: any) {
-      setError(err.message || 'Registration failed');
-      throw err;
+      const errorMessage = err?.message || 'Registration failed';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }

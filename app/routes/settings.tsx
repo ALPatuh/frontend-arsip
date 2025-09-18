@@ -4,6 +4,7 @@ import type { Route } from "./+types/settings";
 import { Header } from "~/components/Header";
 import { Sidebar } from "~/components/Sidebar";
 import { useState } from "react";
+import type { User } from "~/types";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -41,9 +42,19 @@ export default function Settings() {
     console.log("Logout");
   };
 
+  // Create a proper user object with all required fields
+  const mockUser: User = {
+    id: "mock-user-id",
+    email: "user@example.com",
+    name: "John Doe",
+    role: "user",
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString()
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header user={{ name: "John Doe", role: "user" }} onLogout={handleLogout} />
+      <Header user={mockUser} onLogout={handleLogout} />
       
       <div className="md:flex">
         <Sidebar activeSection="settings" />

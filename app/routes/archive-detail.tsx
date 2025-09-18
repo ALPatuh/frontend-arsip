@@ -4,6 +4,7 @@ import type { Route } from "./+types/archive-detail";
 import { Header } from "~/components/Header";
 import { Sidebar } from "~/components/Sidebar";
 import { useParams } from "react-router";
+import type { User } from "~/types";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -37,6 +38,16 @@ export default function ArchiveDetail() {
     console.log("Logout");
   };
 
+  // Create a proper user object with all required fields
+  const mockUser: User = {
+    id: "mock-user-id",
+    email: "user@example.com",
+    name: "John Doe",
+    role: "user",
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString()
+  };
+
   const formatFileSize = (bytes: number) => {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
@@ -47,7 +58,7 @@ export default function ArchiveDetail() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header user={{ name: "John Doe", role: "user" }} onLogout={handleLogout} />
+      <Header user={mockUser} onLogout={handleLogout} />
       
       <div className="md:flex">
         <Sidebar activeSection="archives" />

@@ -4,6 +4,7 @@ import type { Route } from "./+types/admin";
 import { Header } from "~/components/Header";
 import { Sidebar } from "~/components/Sidebar";
 import { useState } from "react";
+import type { User } from "~/types";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -15,9 +16,9 @@ export function meta({}: Route.MetaArgs) {
 export default function Admin() {
   // Mock data for demonstration
   const [users] = useState([
-    { id: "1", name: "John Doe", email: "john.doe@example.com", role: "admin" },
-    { id: "2", name: "Jane Smith", email: "jane.smith@example.com", role: "user" },
-    { id: "3", name: "Bob Johnson", email: "bob.johnson@example.com", role: "user" }
+    { id: "1", name: "John Doe", email: "john.doe@example.com", role: "admin" as const },
+    { id: "2", name: "Jane Smith", email: "jane.smith@example.com", role: "user" as const },
+    { id: "3", name: "Bob Johnson", email: "bob.johnson@example.com", role: "user" as const }
   ]);
 
   const [archives] = useState([
@@ -42,9 +43,19 @@ export default function Admin() {
     console.log(`Delete archive ${archiveId}`);
   };
 
+  // Create a proper user object with all required fields
+  const mockUser: User = {
+    id: "mock-admin-id",
+    email: "admin@example.com",
+    name: "Admin User",
+    role: "admin",
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString()
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header user={{ name: "Admin User", role: "admin" }} onLogout={handleLogout} />
+      <Header user={mockUser} onLogout={handleLogout} />
       
       <div className="md:flex">
         <Sidebar activeSection="admin" />

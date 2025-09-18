@@ -13,10 +13,11 @@ export function useArchives() {
     try {
       setLoading(true);
       setError(null);
-      const data = await apiService.getArchives();
+      const data = await apiService.getArchives() as ArchiveItem[];
       setArchives(data);
     } catch (err: any) {
-      setError(err.message || 'Failed to fetch archives');
+      const errorMessage = err?.message || 'Failed to fetch archives';
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -24,18 +25,19 @@ export function useArchives() {
 
   const createArchive = async (data: any) => {
     try {
-      const newArchive = await apiService.createArchive(data);
+      const newArchive = await apiService.createArchive(data) as ArchiveItem;
       setArchives(prev => [newArchive, ...prev]);
       return newArchive;
     } catch (err: any) {
-      setError(err.message || 'Failed to create archive');
-      throw err;
+      const errorMessage = err?.message || 'Failed to create archive';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     }
   };
 
   const updateArchive = async (id: string, data: any) => {
     try {
-      const updatedArchive = await apiService.updateArchive(id, data);
+      const updatedArchive = await apiService.updateArchive(id, data) as ArchiveItem;
       setArchives(prev => 
         prev.map(archive => 
           archive.id === id ? updatedArchive : archive
@@ -43,8 +45,9 @@ export function useArchives() {
       );
       return updatedArchive;
     } catch (err: any) {
-      setError(err.message || 'Failed to update archive');
-      throw err;
+      const errorMessage = err?.message || 'Failed to update archive';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     }
   };
 
@@ -53,8 +56,9 @@ export function useArchives() {
       await apiService.deleteArchive(id);
       setArchives(prev => prev.filter(archive => archive.id !== id));
     } catch (err: any) {
-      setError(err.message || 'Failed to delete archive');
-      throw err;
+      const errorMessage = err?.message || 'Failed to delete archive';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     }
   };
 
@@ -62,10 +66,11 @@ export function useArchives() {
     try {
       setLoading(true);
       setError(null);
-      const data = await apiService.searchArchives(query);
+      const data = await apiService.searchArchives(query) as ArchiveItem[];
       setArchives(data);
     } catch (err: any) {
-      setError(err.message || 'Failed to search archives');
+      const errorMessage = err?.message || 'Failed to search archives';
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
